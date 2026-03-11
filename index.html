@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Parque Collico — Mapa Oficial | COLLICO 08</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    :root {
+      --forest:    #1a2e1e;
+      --forest-2:  #2d4a33;
+      --forest-3:  #3d6644;
+      --moss:      #5a7a50;
+      --leaf:      #7faa6e;
+      --mist:      #e8efe5;
+      --mist-2:    #f2f6f0;
+      --bark:      #8a6548;
+      --soil:      #c4a882;
+      --white:     #ffffff;
+      --text:      #1a2e1e;
+      --muted:     #6b7f6e;
+      --line:      #d0dccb;
+      --shadow-sm: 0 2px 8px rgba(26,46,30,.08);
+      --shadow:    0 8px 32px rgba(26,46,30,.14);
+      --shadow-lg: 0 20px 60px rgba(26,46,30,.20);
+      --radius:    14px;
+      --panel-bg:  rgba(255,255,255,0.96);
+
+      /* Trail colors */
+      --c-rojo:    #e84040;
+      --c-verde:   #27a84e;
+      --c-naranja: #f07820;
+      --c-cyan:    #1ab0c8;
+      --c-magenta: #c040c8;
+      --c-amarillo:#d4a010;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%; width: 100%;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--forest);
+      overflow: hidden;
+    }
+
+    /* ─── LAYOUT ──────────────────────────────── */
+    #app {
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "header header"
+        "sidebar map";
+    }
+
+    @media (max-width: 768px) {
+      #app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+          "header"
+          "map"
+          "sidebar";
+      }
+    }
+
+    /* ─── HEADER ──────────────────────────────── */
+    header {
+      grid-area: header;
+      background: var(--forest);
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: relative;
+      z-index: 20;
+    }
+
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: var(--leaf);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+
+    .header-title {
+      display: flex; flex-direction: column; gap: 1px;
+    }
+
+    .header-title h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 17px; font-weight: 400;
+      color: var(--white);
+      letter-spacing: .1px;
+      line-height: 1;
+    }
+
+    .header-title .sub {
+      font-size: 11px; color: rgba(255,255,255,.52);
+      letter-spacing: .3px; text-transform: uppercase;
+    }
+
+    .header-sep { flex: 1; }
+
+    .header-controls {
+      display: flex; gap: 6px; align-items: center;
+    }
+
+    .hbtn {
+      height: 30px; padding: 0 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.80);
+      font-size: 12px; font-family: inherit;
+      cursor: pointer; white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+
+    .hbtn:hover { background: rgba(255,255,255,.14); color: white; border-color: rgba(255,255,255,.3); }
+    .hbtn.active { background: var(--forest-3); color: white; border-color: var(--leaf); }
+    .hbtn.primary { background: var(--moss); border-color: var(--leaf); color: white; }
+    .hbtn.primary:hover { background: var(--forest-3); }
+
+    /* ─── SIDEBAR ─────────────────────────────── */
+    #sidebar {
+      grid-area: sidebar;
+      background: var(--mist-2);
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        border-right: none;
+        border-top: 1px solid var(--line);
+        max-height: 44vh;
+        min-height: 200px;
+      }
+    }
+
+    .sidebar-section {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sidebar-label {
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .8px;
+      color: var(--muted); margin-bottom: 10px;
+    }
+
+    /* Trail list */
+    .trail-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: 10px;
+      cursor: pointer;
+      transition: background .12s;
+      border: 1px solid transparent;
+    }
+
+    .trail-item:hover { background: var(--mist); }
+    .trail-item.active { background: var(--white); border-color: var(--line); box-shadow: var(--shadow-sm); }
+
+    .trail-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    .trail-name {
+      font-size: 13px; font-weight: 500; flex: 1;
+    }
+
+    .trail-id {
+      font-size: 10px; color: var(--muted); letter-spacing: .3px;
+    }
+
+    /* Layer toggles */
+    .toggle-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 10px;
+      cursor: pointer;
+      transition: background .12s;
+    }
+
+    .toggle-row:hover { background: var(--mist); }
+
+    .toggle-icon { font-size: 14px; width: 20px; text-align: center; }
+
+    .toggle-label { font-size: 13px; flex: 1; }
+
+    .toggle-switch {
+      width: 34px; height: 20px; border-radius: 10px;
+      background: var(--line); position: relative;
+      transition: background .2s; flex-shrink: 0;
+    }
+
+    .toggle-switch.on { background: var(--forest-3); }
+
+    .toggle-switch::after {
+      content: ''; position: absolute;
+      top: 3px; left: 3px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: white;
+      transition: transform .2s;
+    }
+
+    .toggle-switch.on::after { transform: translateX(14px); }
+
+    /* Legend */
+    .legend-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .legend-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    .legend-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    .legend-line {
+      width: 20px; height: 3px; border-radius: 2px; flex-shrink: 0;
+    }
+
+    /* Stats */
+    .stat-row {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 8px; padding: 8px 12px;
+      flex: 1; min-width: 80px; text-align: center;
+    }
+
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--forest); }
+    .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+    /* ─── MAP ─────────────────────────────────── */
+    #map-wrap {
+      grid-area: map;
+      position: relative;
+    }
+
+    #map { width: 100%; height: 100%; }
+
+    /* ─── WELCOME CARD ────────────────────────── */
+    #welcome-card {
+      position: absolute; bottom: 20px; right: 16px;
+      width: min(340px, calc(100% - 32px));
+      background: var(--panel-bg);
+      border: 1px solid rgba(214,221,210,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
+      z-index: 10;
+      animation: slideUp .35s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .wc-header {
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;
+    }
+
+    .wc-icon { font-size: 24px; }
+
+    .wc-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px; font-weight: 400; line-height: 1.2;
+    }
+
+    .wc-sub { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+
+    .wc-actions { display: flex; gap: 8px; }
+
+    .wc-btn {
+      flex: 1; padding: 9px 0; border-radius: 10px;
+      font-size: 13px; font-family: inherit; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--line);
+      background: white; color: var(--text);
+      transition: all .15s;
+    }
+
+    .wc-btn.primary {
+      background: var(--forest); color: white; border-color: var(--forest);
+    }
+
+    .wc-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .wc-btn.primary:hover { background: var(--forest-2); }
+
+    /* ─── POPUP ───────────────────────────────── */
+    .maplibregl-popup-content {
+      border-radius: var(--radius) !important;
+      box-shadow: var(--shadow-lg) !important;
+      padding: 14px !important;
+      min-width: 230px !important;
+      font-family: 'DM Sans', sans-serif !important;
+    }
+
+    .popup-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .6px;
+      padding: 3px 8px; border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .popup-badge.sendero { background: #e8efe5; color: var(--forest); }
+    .popup-badge.zona    { background: #e8f2f9; color: #1a4060; }
+    .popup-badge.poi     { background: #fef6e8; color: #7a4a00; }
+
+    .popup-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px; font-weight: 400;
+      line-height: 1.2; margin-bottom: 4px;
+    }
+
+    .popup-trail-color {
+      display: flex; align-items: center; gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .popup-trail-line {
+      height: 4px; flex: 1; border-radius: 2px;
+    }
+
+    .popup-color-label { font-size: 11px; color: var(--muted); }
+
+    .popup-prop { font-size: 12px; color: var(--muted); margin: 3px 0; }
+    .popup-prop b { color: var(--text); min-width: 80px; display: inline-block; }
+
+    .popup-actions { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+
+    .popup-btn {
+      flex: 1; min-width: 100px; padding: 8px 10px; border-radius: 10px;
+      font-size: 12px; font-family: inherit; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--line);
+      background: white; color: var(--text);
+      text-decoration: none; text-align: center;
+      transition: all .15s; white-space: nowrap;
+    }
+
+    .popup-btn.primary {
+      background: var(--forest); color: white; border-color: var(--forest);
+    }
+
+    .popup-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .popup-btn.primary:hover { background: var(--forest-2); }
+
+    /* ─── MAPLIBRE OVERRIDES ──────────────────── */
+    .maplibregl-ctrl-group {
+      border-radius: 12px !important;
+      box-shadow: var(--shadow) !important;
+      overflow: hidden;
+    }
+
+    .maplibregl-ctrl button {
+      border-radius: 0 !important;
+    }
+
+    /* ─── ATTRIBUTION ─────────────────────────── */
+    .maplibregl-ctrl-attrib { font-size: 10px !important; }
+
+    /* Toast */
+    #toast {
+      position: absolute; bottom: 74px; left: 50%; transform: translateX(-50%);
+      background: var(--forest); color: white;
+      font-size: 12px; padding: 8px 14px; border-radius: 99px;
+      box-shadow: var(--shadow); pointer-events: none;
+      opacity: 0; transition: opacity .2s;
+      z-index: 20; white-space: nowrap;
+    }
+
+    #toast.show { opacity: 1; }
+
+
+    /* ─── OPT-IN LANDING (visitantes QR ripio) ───── */
+    #optin-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--forest);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 32px 24px;
+      animation: fadeIn .4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    #optin-overlay.hidden { display: none; }
+
+    .optin-logo {
+      font-size: 48px; margin-bottom: 16px;
+    }
+
+    .optin-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px; font-weight: 400;
+      color: white; text-align: center;
+      line-height: 1.2; margin-bottom: 8px;
+    }
+
+    .optin-sub {
+      font-size: 14px; color: rgba(255,255,255,.55);
+      text-align: center; line-height: 1.6;
+      max-width: 300px; margin-bottom: 32px;
+    }
+
+    .optin-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%; max-width: 340px;
+      margin-bottom: 16px;
+    }
+
+    .optin-card-title {
+      font-size: 13px; font-weight: 600;
+      color: var(--leaf); margin-bottom: 12px;
+      letter-spacing: .3px;
+    }
+
+    .optin-field {
+      width: 100%; padding: 11px 14px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px; color: white;
+      font-size: 14px; font-family: inherit;
+      margin-bottom: 10px; outline: none;
+      transition: border-color .2s;
+    }
+
+    .optin-field::placeholder { color: rgba(255,255,255,.35); }
+    .optin-field:focus { border-color: var(--leaf); }
+
+    .optin-select {
+      width: 100%; padding: 11px 14px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px; color: white;
+      font-size: 14px; font-family: inherit;
+      outline: none; cursor: pointer;
+      appearance: none;
+    }
+
+    .optin-select option { background: var(--forest-2); color: white; }
+
+    .optin-gps-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-top: 1px solid rgba(255,255,255,.08);
+      margin-top: 8px;
+    }
+
+    .optin-gps-icon { font-size: 20px; }
+
+    .optin-gps-text {
+      flex: 1; font-size: 12px;
+      color: rgba(255,255,255,.65); line-height: 1.4;
+    }
+
+    .optin-toggle {
+      width: 40px; height: 24px; border-radius: 12px;
+      background: var(--moss); position: relative;
+      cursor: pointer; flex-shrink: 0;
+      transition: background .2s;
+    }
+
+    .optin-toggle::after {
+      content: ''; position: absolute;
+      top: 4px; left: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: white; transition: transform .2s;
+    }
+
+    .optin-toggle.off { background: rgba(255,255,255,.2); }
+    .optin-toggle.off::after { transform: translateX(0); }
+    .optin-toggle:not(.off)::after { transform: translateX(16px); }
+
+    .optin-cta {
+      width: 100%; max-width: 340px;
+      padding: 15px; border-radius: 14px;
+      background: var(--leaf); border: none;
+      color: var(--forest); font-size: 16px;
+      font-family: inherit; font-weight: 600;
+      cursor: pointer; transition: all .15s;
+      margin-bottom: 12px;
+    }
+
+    .optin-cta:hover { background: #94c480; transform: translateY(-1px); }
+
+    .optin-skip {
+      font-size: 12px; color: rgba(255,255,255,.35);
+      cursor: pointer; text-decoration: underline;
+      background: none; border: none; font-family: inherit;
+      transition: color .15s;
+    }
+
+    .optin-skip:hover { color: rgba(255,255,255,.6); }
+
+    .optin-legal {
+      font-size: 10px; color: rgba(255,255,255,.25);
+      text-align: center; max-width: 300px;
+      margin-top: 16px; line-height: 1.5;
+    }
+
+    /* Scrollbar */
+    #sidebar::-webkit-scrollbar { width: 4px; }
+    #sidebar::-webkit-scrollbar-track { background: transparent; }
+    #sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+    /* ─── GEOFENCE BANNER ─────────────────────── */
+    #geo-banner {
+      position: absolute;
+      top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 30;
+      width: min(380px, calc(100% - 28px));
+      background: var(--forest);
+      border: 1px solid var(--leaf);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+      box-shadow: 0 8px 32px rgba(26,46,30,.30);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      transform: translateX(-50%) translateY(-8px);
+    }
+
+    #geo-banner.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .geo-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+
+    .geo-body { flex: 1; min-width: 0; }
+
+    .geo-tag {
+      font-size: 10px; font-weight: 600; letter-spacing: .8px;
+      text-transform: uppercase; color: var(--leaf);
+      margin-bottom: 3px;
+    }
+
+    .geo-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px; color: white; line-height: 1.2;
+      margin-bottom: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .geo-dist {
+      font-size: 11px; color: rgba(255,255,255,.55);
+    }
+
+    .geo-actions { display: flex; gap: 7px; margin-top: 8px; }
+
+    .geo-btn {
+      font-size: 12px; font-family: inherit; font-weight: 500;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08); color: white;
+      transition: background .15s;
+    }
+
+    .geo-btn.primary { background: var(--moss); border-color: var(--leaf); }
+    .geo-btn.primary:hover { background: var(--forest-3); }
+    .geo-btn:hover { background: rgba(255,255,255,.15); }
+    .geo-trail-info { margin: 6px 0 4px; }
+    .geo-trail-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .geo-chip {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px;
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      white-space: nowrap;
+    }
+    .geo-chip.dif-facil   { background: rgba(56,161,105,.35); border-color: #38a169; }
+    .geo-chip.dif-media   { background: rgba(214,158,46,.35); border-color: #d69e2e; }
+    .geo-chip.dif-alta    { background: rgba(229,62,62,.35);  border-color: #e53e3e; }
+    .geo-chip.dif-experto { background: rgba(128,90,213,.35); border-color: #805ad5; }
+    .geo-trail-desc { font-size: 12px; opacity: .8; line-height: 1.4; margin-top: 2px; }
+
+    .geo-close {
+      font-size: 16px; color: rgba(255,255,255,.4);
+      cursor: pointer; padding: 2px; flex-shrink: 0;
+      line-height: 1; margin-top: 1px;
+      transition: color .15s;
+    }
+
+    .geo-close:hover { color: white; }
+
+    /* GPS accuracy ring */
+    .geo-accuracy {
+      position: absolute; bottom: 10px; right: 16px;
+      font-size: 11px; color: var(--muted);
+      background: var(--panel-bg);
+      padding: 4px 10px; border-radius: 99px;
+      border: 1px solid var(--line);
+      opacity: 0; transition: opacity .3s;
+      pointer-events: none;
+    }
+
+    .geo-accuracy.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-mark">🌿</div>
+    <div class="header-title">
+      <h1>Parque Collico</h1>
+      <div class="sub">Valdivia · Mapa Oficial</div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="header-controls">
+      <button class="hbtn" id="btnReset">⌂ Ver todo</button>
+      <button class="hbtn primary" id="btnGps">◉ GPS</button>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+
+    <!-- Stats -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Parque en números</div>
+      <div class="stat-row">
+        <div class="stat-chip"><div class="stat-num">12</div><div class="stat-lbl">Senderos</div></div>
+        <div class="stat-chip"><div class="stat-num">28</div><div class="stat-lbl">Zonas</div></div>
+        <div class="stat-chip"><div class="stat-num">27</div><div class="stat-lbl">POIs</div></div>
+      </div>
+    </div>
+
+    <!-- Layers -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Capas visibles</div>
+      <div class="toggle-row" id="toggleTrails">
+        <span class="toggle-icon">〜</span>
+        <span class="toggle-label">Senderos</span>
+        <div class="toggle-switch on" id="swTrails"></div>
+      </div>
+      <div class="toggle-row" id="toggleZones">
+        <span class="toggle-icon">⬡</span>
+        <span class="toggle-label">Zonas</span>
+        <div class="toggle-switch on" id="swZones"></div>
+      </div>
+      <div class="toggle-row" id="togglePoi">
+        <span class="toggle-icon">★</span>
+        <span class="toggle-label">Puntos de interés</span>
+        <div class="toggle-switch on" id="swPoi"></div>
+      </div>
+    </div>
+
+    <!-- Trail list -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Senderos del parque</div>
+      <div id="trailList"></div>
+    </div>
+
+    <!-- Legend -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Leyenda — Zonas</div>
+      <div class="legend-grid">
+        <div class="legend-item"><div class="legend-dot" style="background:#0ea5e9"></div>Estacionamiento</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#111827"></div>Tótem acceso</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#94a3b8"></div>Camino ripio</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#27a84e"></div>Inicio sendero</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e84040"></div>Fin sendero</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Leyenda — POIs</div>
+      <div class="legend-grid">
+        <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>Infraestructura</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>Cruce</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Mirador</div>
+      </div>
+    </div>
+
+    <!-- QR note -->
+    <div class="sidebar-section" style="margin-top:auto;">
+      <div class="sidebar-label">Activación QR</div>
+      <p style="font-size:12px; color:var(--muted); line-height:1.55;">
+        Escanea QR en tótems para ir directo a la zona o sendero. Parámetros:
+        <code style="font-size:11px; background:var(--mist); padding:1px 4px; border-radius:4px;">?trail=</code>
+        <code style="font-size:11px; background:var(--mist); padding:1px 4px; border-radius:4px;">?zone=</code>
+        <code style="font-size:11px; background:var(--mist); padding:1px 4px; border-radius:4px;">?poi=</code>
+      </p>
+    </div>
+
+  </aside>
+
+  <!-- MAP -->
+  <div id="map-wrap">
+    <div id="map"></div>
+
+    <!-- Welcome card -->
+    <div id="welcome-card">
+      <div class="wc-header">
+        <div class="wc-icon">🌲</div>
+        <div>
+          <div class="wc-title">Bienvenido a Parque Collico</div>
+        </div>
+      </div>
+      <div class="wc-sub">Activa el GPS para ver tu ubicación en terreno. Toca cualquier sendero, zona o punto de interés para más información.</div>
+      <div class="wc-actions">
+        <button class="wc-btn primary" id="wc-gps">◉ Activar GPS</button>
+        <button class="wc-btn" id="wc-close">Entendido</button>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <!-- Geofence banner -->
+
+    <!-- OPT-IN OVERLAY — se activa via ?optin=1 en QR del ripio -->
+    <div id="optin-overlay" class="hidden">
+      <div class="optin-logo">🌲</div>
+      <div class="optin-title">Parque Collico</div>
+      <div class="optin-sub">Valdivia · Guardianes del Bosque<br>Activa el mapa para navegar los senderos</div>
+
+      <div class="optin-card">
+        <div class="optin-card-title">¿Cómo llegas hoy?</div>
+        <select class="optin-select" id="optin-activity">
+          <option value="">Selecciona tu actividad</option>
+          <option value="mtb">🚵 Mountain bike</option>
+          <option value="trekking">🥾 Trekking</option>
+          <option value="running">🏃 Trail running</option>
+          <option value="paseo">🚶 Paseo familiar</option>
+        </select>
+
+        <div class="optin-gps-row">
+          <div class="optin-gps-icon">📍</div>
+          <div class="optin-gps-text">Activar GPS para ver mi ubicación en los senderos</div>
+          <div class="optin-toggle" id="optin-gps-toggle"></div>
+        </div>
+      </div>
+
+      <button class="optin-cta" id="optin-enter">Entrar al parque →</button>
+      <button class="optin-skip" id="optin-skip">Solo ver el mapa</button>
+      <div class="optin-legal">Al continuar aceptas el uso de geolocalización para navegación en terreno. Datos no compartidos con terceros.</div>
+    </div>
+
+    <div id="geo-banner">
+      <div class="geo-icon" id="geo-icon">📍</div>
+      <div class="geo-body">
+        <div class="geo-tag" id="geo-tag">📡 Zona detectada</div>
+        <div class="geo-title" id="geo-title">—</div>
+        <div class="geo-dist" id="geo-dist"></div>
+        <!-- Info extendida — solo visible para senderos -->
+        <div class="geo-trail-info" id="geo-trail-info" style="display:none">
+          <div class="geo-trail-chips" id="geo-trail-chips"></div>
+          <div class="geo-trail-desc" id="geo-trail-desc"></div>
+        </div>
+        <div class="geo-actions">
+          <button class="geo-btn primary" id="geo-btn-go">Ver en mapa</button>
+          <button class="geo-btn" id="geo-btn-dismiss">Cerrar</button>
+        </div>
+      </div>
+      <div class="geo-close" id="geo-close">✕</div>
+    </div>
+
+    <div class="geo-accuracy" id="geo-accuracy"></div>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+// ── CONFIG ──────────────────────────────────────────────
+const PARK         = "collico-valdivia";
+const DATA_BASE    = `./data/parks/${PARK}`;
+const INIT_CENTER  = [-73.2031, -39.8184];
+const INIT_ZOOM    = 13.7;
+const params       = new URLSearchParams(window.location.search);
+
+const TRAIL_COLORS = {
+  rojo:    "#e84040",
+  verde:   "#27a84e",
+  naranja: "#f07820",
+  cyan:    "#1ab0c8",
+  magenta: "#c040c8",
+  amarillo:"#d4a010"
+};
+
+// ── MAP INIT ────────────────────────────────────────────
+const map = new maplibregl.Map({
+  container: "map",
+  style: {
+    version: 8,
+    glyphs: "https://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+    sources: {
+      osm: {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "© OpenStreetMap contributors"
+      }
+    },
+    layers: [{ id: "osm", type: "raster", source: "osm", paint: { "raster-saturation": -0.2 } }]
+  },
+  center: INIT_CENTER,
+  zoom: INIT_ZOOM
+});
+
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+
+const geolocate = new maplibregl.GeolocateControl({
+  positionOptions: { enableHighAccuracy: true },
+  trackUserLocation: true,
+  showUserHeading: true,
+  showAccuracyCircle: true
+});
+map.addControl(geolocate, "top-right");
+
+// ── UTILS ────────────────────────────────────────────────
+async function loadGeoJSON(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`Error cargando ${path}`);
+  return r.json();
+}
+
+function getBBox(fc) {
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  fc.features.forEach(f => {
+    const g = f.geometry;
+    const coords = g.type === "Point"      ? [g.coordinates] :
+                   g.type === "LineString" ? g.coordinates :
+                   g.type === "Polygon"    ? g.coordinates.flat() : [];
+    coords.forEach(([x,y]) => {
+      b[0] = Math.min(b[0],x); b[1] = Math.min(b[1],y);
+      b[2] = Math.max(b[2],x); b[3] = Math.max(b[3],y);
+    });
+  });
+  return isFinite(b[0]) ? b : null;
+}
+
+function fitTo(fc, padding = 60) {
+  const b = getBBox(fc);
+  if (b) map.fitBounds([[b[0],b[1]],[b[2],b[3]]], { padding });
+}
+
+function midLine(coords = []) {
+  return coords[Math.floor(coords.length / 2)] || INIT_CENTER;
+}
+
+function mapsLink([lng,lat]) {
+  return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+// ── TRAIL COLOR EXPR ─────────────────────────────────────
+function colorExpr(prop) {
+  const m = ["match", ["get", prop]];
+  Object.entries(TRAIL_COLORS).forEach(([k,v]) => m.push(k,v));
+  m.push("#333");
+  return m;
+}
+
+function zoneColorExpr() {
+  return [
+    "match", ["get","zone_type"],
+    "parking",      "#0ea5e9",
+    "access_totem", "#111827",
+    "gravel_road",  "#94a3b8",
+    "trailhead",    "#27a84e",
+    "trailend",     "#e84040",
+    "#a855f7"
+  ];
+}
+
+function poiColorExpr() {
+  return [
+    "match", ["get","style"],
+    "punto-infra",  "#f59e0b",
+    "punto-cruce",  "#3b82f6",
+    "punto-mirador","#22c55e",
+    "#64748b"
+  ];
+}
+
+// ── POPUP BUILDER ────────────────────────────────────────
+function makeTrailPopup(f) {
+  const p = f.properties || {};
+  const color = TRAIL_COLORS[p.color] || "#333";
+  return `
+    <span class="popup-badge sendero">Sendero</span>
+    <div class="popup-title">${p.name || "Sendero"}</div>
+    <div class="popup-trail-color">
+      <div class="popup-trail-line" style="background:${color}"></div>
+      <span class="popup-color-label">${p.color || ""}</span>
+    </div>
+    <div class="popup-prop"><b>ID:</b> ${p.trail_id || "—"}</div>
+    <div class="popup-actions">
+      <a class="popup-btn primary" href="${mapsLink(midLine(f.geometry.coordinates))}" target="_blank">🗺 Cómo llegar</a>
+      <a class="popup-btn" href="?trail=${encodeURIComponent(p.trail_id||"")}" >🔗 Link QR</a>
+    </div>`;
+}
+
+function makePointPopup(f, badge, label) {
+  const p = f.properties || {};
+  const coords = f.geometry.coordinates;
+  const rows = Object.entries(p)
+    .filter(([k,v]) => v!=null && v!=="")
+    .slice(0,6)
+    .map(([k,v]) => `<div class="popup-prop"><b>${k}:</b> ${v}</div>`)
+    .join("");
+  const qp = p.zone_id ? `zone=${p.zone_id}` : p.poi_id ? `poi=${p.poi_id}` : null;
+  const qrBtn = qp ? `<a class="popup-btn" href="?${qp}">🔗 Link QR</a>` : "";
+  return `
+    <span class="popup-badge ${badge}">${label}</span>
+    <div class="popup-title">${p.name || label}</div>
+    ${rows}
+    <div class="popup-actions">
+      <a class="popup-btn primary" href="${mapsLink(coords)}" target="_blank">🗺 Cómo llegar</a>
+      ${qrBtn}
+    </div>`;
+}
+
+let selectedTrailId = null;
+
+function setSelectedTrail(trailId) {
+  selectedTrailId = trailId;
+  // Highlight en sidebar
+  document.querySelectorAll(".trail-item").forEach(el => {
+    el.classList.toggle("active", el.dataset.id === trailId);
+  });
+  // Actualizar opacidad de senderos en mapa
+  if (map.getLayer("trails-line")) {
+    map.setPaintProperty("trails-line", "line-opacity",
+      trailId
+        ? ["case", ["==", ["get","trail_id"], trailId], 0.25, 0.48]
+        : 0.48
+    );
+    map.setPaintProperty("trails-line", "line-width",
+      trailId
+        ? ["case", ["==", ["get","trail_id"], trailId], 2, 3]
+        : 3
+    );
+  }
+  if (map.getLayer("selected-trail-line")) {
+    const src = map.getSource("selected-trail");
+    // find feature
+    const feat = window._trailsData?.features.find(f => f.properties.trail_id === trailId);
+    src.setData(feat || { type:"FeatureCollection", features:[] });
+  }
+}
+
+function clearTrailSelection() {
+  setSelectedTrail(null);
+  map.getSource("selected-trail")?.setData({ type:"FeatureCollection", features:[] });
+}
+
+// ── MAIN LOAD ────────────────────────────────────────────
+map.on("load", async () => {
+  try {
+    const [zones, trails, poi, trailsData] = await Promise.all([
+      loadGeoJSON(`${DATA_BASE}/zones.geojson`),
+      loadGeoJSON(`${DATA_BASE}/trails.geojson`),
+      loadGeoJSON(`${DATA_BASE}/poi.geojson`),
+      fetch(`${DATA_BASE}/trails-data.json`).then(r => r.json()),
+    ]);
+    window._trailsDataConfig = trailsData;
+    // Registrar zonas de senderos en el GeofenceEngine
+    GEO.loadTrailZones(trailsData);
+
+    window._trailsData = trails;
+    window._zonesData  = zones;
+    window._poiData    = poi;
+
+    // Sources
+    map.addSource("zones",          { type:"geojson", data: zones });
+    map.addSource("trails",         { type:"geojson", data: trails });
+    map.addSource("poi",            { type:"geojson", data: poi });
+    map.addSource("selected-trail", { type:"geojson", data:{ type:"FeatureCollection", features:[] }});
+
+    // ── LAYERS ──
+    map.addLayer({
+      id: "trails-line", type: "line", source: "trails",
+      paint: { "line-width": 3, "line-opacity": 0.48, "line-color": colorExpr("color") }
+    });
+
+    map.addLayer({
+      id: "selected-trail-line", type: "line", source: "selected-trail",
+      paint: { "line-width": 5, "line-opacity": 1, "line-color": colorExpr("color"),
+               "line-dasharray": [1, 0] }
+    });
+
+    map.addLayer({
+      id: "zones-circle", type: "circle", source: "zones",
+      paint: {
+        "circle-radius": 7, "circle-opacity": 0.95,
+        "circle-stroke-width": 2, "circle-stroke-color": "#111827",
+        "circle-color": zoneColorExpr()
+      }
+    });
+
+    map.addLayer({
+      id: "poi-circle", type: "circle", source: "poi",
+      paint: {
+        "circle-radius": 6, "circle-opacity": 0.92,
+        "circle-stroke-width": 1.5, "circle-stroke-color": "#fff",
+        "circle-color": poiColorExpr()
+      }
+    });
+
+    // ── CLICK EVENTS ──
+    map.on("click", "trails-line", e => {
+      const f = e.features?.[0]; if (!f) return;
+      setSelectedTrail(f.properties.trail_id);
+      fitTo({ type:"FeatureCollection", features:[f] }, 70);
+      new maplibregl.Popup({ closeButton: true })
+        .setLngLat(e.lngLat)
+        .setHTML(makeTrailPopup(f))
+        .addTo(map);
+      map.on("closeAllPopups", clearTrailSelection);
+    });
+
+    map.on("popupclose", clearTrailSelection);
+
+    map.on("click", "zones-circle", e => {
+      const f = e.features?.[0]; if (!f) return;
+      clearTrailSelection();
+      map.flyTo({ center: f.geometry.coordinates, zoom: 16, speed: 0.9 });
+      new maplibregl.Popup({ closeButton: true })
+        .setLngLat(e.lngLat)
+        .setHTML(makePointPopup(f, "zona", "Zona"))
+        .addTo(map);
+    });
+
+    map.on("click", "poi-circle", e => {
+      const f = e.features?.[0]; if (!f) return;
+      clearTrailSelection();
+      map.flyTo({ center: f.geometry.coordinates, zoom: 16, speed: 0.9 });
+      new maplibregl.Popup({ closeButton: true })
+        .setLngLat(e.lngLat)
+        .setHTML(makePointPopup(f, "poi", "Punto de interés"))
+        .addTo(map);
+    });
+
+    ["zones-circle","trails-line","poi-circle"].forEach(l => {
+      map.on("mouseenter", l, () => map.getCanvas().style.cursor = "pointer");
+      map.on("mouseleave", l, () => map.getCanvas().style.cursor = "");
+    });
+
+    fitTo(trails);
+
+    // ── TRAIL LIST IN SIDEBAR ──
+    buildTrailList(trails);
+
+    // ── URL PARAMS ──
+    const tp = params.get("trail"), zp = params.get("zone"), pp = params.get("poi");
+
+    if (tp) {
+      const f = trails.features.find(x => x.properties.trail_id?.toLowerCase() === tp.toLowerCase());
+      if (f) {
+        setSelectedTrail(f.properties.trail_id);
+        fitTo({ type:"FeatureCollection", features:[f] }, 70);
+        new maplibregl.Popup({ closeButton: true })
+          .setLngLat(midLine(f.geometry.coordinates))
+          .setHTML(makeTrailPopup(f))
+          .addTo(map);
+        showToast(`Sendero: ${f.properties.name}`);
+      }
+    } else if (zp) {
+      const f = zones.features.find(x => x.properties.zone_id?.toLowerCase() === zp.toLowerCase());
+      if (f) {
+        map.flyTo({ center: f.geometry.coordinates, zoom: 16, speed: 0.9 });
+        new maplibregl.Popup({ closeButton: true })
+          .setLngLat(f.geometry.coordinates)
+          .setHTML(makePointPopup(f, "zona", "Zona"))
+          .addTo(map);
+        showToast(`Zona: ${f.properties.name}`);
+      }
+    } else if (pp) {
+      const f = poi.features.find(x => x.properties.poi_id?.toLowerCase() === pp.toLowerCase());
+      if (f) {
+        map.flyTo({ center: f.geometry.coordinates, zoom: 16, speed: 0.9 });
+        new maplibregl.Popup({ closeButton: true })
+          .setLngLat(f.geometry.coordinates)
+          .setHTML(makePointPopup(f, "poi", "Punto de interés"))
+          .addTo(map);
+        showToast(`POI: ${f.properties.name}`);
+      }
+    }
+
+  } catch (err) {
+    console.error("Error cargando datos:", err);
+    showToast("⚠ Error cargando datos del parque");
+  }
+});
+
+// ── TRAIL LIST ────────────────────────────────────────────
+function buildTrailList(trails) {
+  const container = document.getElementById("trailList");
+  trails.features.forEach(f => {
+    const p = f.properties;
+    const color = TRAIL_COLORS[p.color] || "#333";
+    const el = document.createElement("div");
+    el.className = "trail-item";
+    el.dataset.id = p.trail_id;
+    el.innerHTML = `
+      <div class="trail-dot" style="background:${color}"></div>
+      <span class="trail-name">${p.name}</span>
+      <span class="trail-id">${p.trail_id}</span>`;
+    el.addEventListener("click", () => {
+      setSelectedTrail(p.trail_id);
+      fitTo({ type:"FeatureCollection", features:[f] }, 70);
+      new maplibregl.Popup({ closeButton: true })
+        .setLngLat(midLine(f.geometry.coordinates))
+        .setHTML(makeTrailPopup(f))
+        .addTo(map);
+    });
+    container.appendChild(el);
+  });
+}
+
+// ── LAYER TOGGLES ─────────────────────────────────────────
+function makeLayerToggle(rowId, swId, layers) {
+  const row = document.getElementById(rowId);
+  const sw  = document.getElementById(swId);
+  let on = true;
+  row.addEventListener("click", () => {
+    on = !on;
+    sw.classList.toggle("on", on);
+    layers.forEach(l => {
+      if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", on ? "visible" : "none");
+    });
+  });
+}
+
+makeLayerToggle("toggleTrails", "swTrails", ["trails-line","selected-trail-line"]);
+makeLayerToggle("toggleZones",  "swZones",  ["zones-circle"]);
+makeLayerToggle("togglePoi",    "swPoi",    ["poi-circle"]);
+
+// ── HEADER BUTTONS ────────────────────────────────────────
+document.getElementById("btnReset").addEventListener("click", () => {
+  clearTrailSelection();
+  if (window._trailsData) fitTo(window._trailsData);
+  else map.flyTo({ center: INIT_CENTER, zoom: INIT_ZOOM, speed: 0.9 });
+});
+
+document.getElementById("btnGps").addEventListener("click", () => {
+  geolocate.trigger();
+  showToast("GPS activado");
+});
+
+// ── GEOFENCING ENGINE v2 — COLLICO 08 ──────────────────────────
+// Zonas activas con jerarquía semántica real del parque.
+// trailheads/trailends SILENCIADOS — generan ruido, el mapa ya está activo.
+// Radios calibrados por contexto físico, sin multiplicador genérico.
+
+const GEO = {
+  watchId:       null,
+  lastPosition:  null,
+  activeZoneId:  null,   // zona actualmente activa
+  dismissedIds:  new Set(), // zonas silenciadas por el usuario
+  sessionSeen:   new Set(), // zonas ya notificadas en esta sesión
+  cooldown:      false,
+  cooldownMs:    20000,  // 20s entre notificaciones
+  accuracyLimit: 80,     // ignorar GPS con precisión > 80m
+
+  // ── ZONAS ACTIVAS — orden de prioridad semántica ──────────────
+  // Solo 3 zonas disparan notificación. El resto está silenciado.
+  // Prioridad: si el usuario está en múltiples zonas, gana la de menor número.
+  activeZones: [
+    {
+      id:       'parking_01',
+      priority: 1,
+      lat:      -39.818397,
+      lng:      -73.203104,
+      radius:   55,         // 40m real + margen GPS en zona abierta
+      icon:     '🅿️',
+      tag:      'Estacionamiento',
+      title:    'Bienvenido a Parque Collico',
+      body:     'Deja tu auto y continúa a pie hacia el tótem de acceso.',
+      action:   null        // vista general del parque
+    },
+    {
+      id:       'access_totem_01',
+      priority: 2,
+      lat:      -39.818925,
+      lng:      -73.202654,
+      radius:   30,         // 25m real — espacio físico acotado
+      icon:     '🗺',
+      tag:      'Tótem principal',
+      title:    'Mapa del parque',
+      body:     'Estás en el tótem de acceso. Escanea el QR o activa el GPS para navegar.',
+      action:   'zone=access_totem_01'
+    },
+    {
+      id:       'gravel_road_02',
+      priority: 3,
+      lat:      -39.818921,
+      lng:      -73.203440,
+      radius:   35,         // 25m real + margen — embudo de entrada
+      icon:     '🌲',
+      tag:      'Acceso al bosque',
+      title:    'Estás entrando al parque',
+      body:     'Camino de ripio — todos los senderos parten desde aquí.',
+      action:   null        // vista general
+    }
+  ],
+
+  // ── HAVERSINE ──────────────────────────────────────────────────
+  distanceTo(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 +
+              Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) *
+              Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  },
+
+  formatDist(m) {
+    return m < 1000 ? `${Math.round(m)} m` : `${(m/1000).toFixed(1)} km`;
+  },
+
+  // ── CHECK — se llama en cada actualización GPS ─────────────────
+  check(lat, lng, accuracy) {
+    // Badge de precisión
+    const accEl = document.getElementById('geo-accuracy');
+    if (accEl) {
+      accEl.textContent = `GPS ±${Math.round(accuracy)}m`;
+      accEl.classList.add('visible');
+    }
+
+    if (accuracy > this.accuracyLimit) return;
+    if (this.cooldown) return;
+
+    // Buscar la zona de mayor prioridad en la que está el usuario
+    let triggered = null;
+    let triggeredDist = Infinity;
+
+    for (const zone of this.activeZones) {
+      if (this.dismissedIds.has(zone.id)) continue;
+      const dist = this.distanceTo(lat, lng, zone.lat, zone.lng);
+      if (dist <= zone.radius) {
+        // Menor número de prioridad = más importante
+        if (!triggered || zone.priority < triggered.priority) {
+          triggered = zone;
+          triggeredDist = dist;
+        }
+      }
+    }
+
+    if (triggered) {
+      // Solo notificar si es una zona diferente a la activa actual
+      // O si es la misma pero ya se había ido y volvió (sessionSeen la controla)
+      if (triggered.id !== this.activeZoneId && !this.sessionSeen.has(triggered.id)) {
+        this.activeZoneId = triggered.id;
+        this.sessionSeen.add(triggered.id);
+        this.showBanner(triggered, triggeredDist);
+        this.startCooldown();
+      }
+    } else {
+      // Salió de todas las zonas activas
+      if (this.activeZoneId) {
+        this.activeZoneId = null;
+        this.hideBanner();
+      }
+    }
+  },
+
+  // ── CARGAR ZONAS DE SENDEROS desde trails-data.json ──────────
+  loadTrailZones(trailsData) {
+    const trailZones = trailsData.trails
+      .filter(t => t.geofence_active)
+      .map((t, i) => ({
+        id:       `trail_${t.trail_id}`,
+        priority: 10 + i,          // prioridad menor que acceso (1-3)
+        lat:      t.geofence_lat,
+        lng:      t.geofence_lng,
+        radius:   t.geofence_radius_m,
+        icon:     '🏔️',
+        tag:      'Inicio de sendero',
+        title:    t.name,
+        body:     null,            // se construye desde t.info
+        action:   `trail=${t.trail_id}`,
+        trailInfo: t.info,         // datos completos para el banner
+        isTrail:  true
+      }));
+    // Agregar al final de activeZones (acceso tiene prioridad)
+    this.activeZones = [...this.activeZones, ...trailZones];
+    console.log(`[GEO] ${trailZones.length} zona(s) de sendero activa(s)`);
+  },
+
+  // ── BANNER — versión base ──────────────────────────────────────
+  showBanner(zone, dist) {
+    document.getElementById('geo-icon').textContent  = zone.icon;
+    document.getElementById('geo-title').textContent = zone.title;
+    document.getElementById('geo-tag').textContent   = zone.isTrail ? '🥾 Inicio de sendero detectado' : '📡 Zona detectada';
+    document.getElementById('geo-dist').textContent  = `${zone.tag} · a ${this.formatDist(dist)}`;
+    document.getElementById('geo-banner')._zone = zone;
+
+    // Info extendida — solo para senderos con datos
+    const infoEl   = document.getElementById('geo-trail-info');
+    const chipsEl  = document.getElementById('geo-trail-chips');
+    const descEl   = document.getElementById('geo-trail-desc');
+
+    if (zone.isTrail && zone.trailInfo) {
+      const info = zone.trailInfo;
+      const chips = [];
+
+      if (info.dificultad) {
+        const labels = { facil:'Fácil', media:'Media', alta:'Alta', experto:'Experto' };
+        chips.push(`<span class="geo-chip dif-${info.dificultad}">${labels[info.dificultad] || info.dificultad}</span>`);
+      }
+      if (info.distancia_km) chips.push(`<span class="geo-chip">📏 ${info.distancia_km} km</span>`);
+      if (info.tiempo_min) {
+        const h = Math.floor(info.tiempo_min/60);
+        const m = info.tiempo_min % 60;
+        const label = h > 0 ? `${h}h${m > 0 ? m+'min' : ''}` : `${m} min`;
+        chips.push(`<span class="geo-chip">⏱ ${label}</span>`);
+      }
+      if (info.especialidad) chips.push(`<span class="geo-chip">⭐ ${info.especialidad.toUpperCase()}</span>`);
+      if (info.direccion) {
+        const dirs = { ida_vuelta:'↔ Ida y vuelta', circuito:'🔄 Circuito', solo_bajada:'⬇ Solo bajada', solo_subida:'⬆ Solo subida' };
+        chips.push(`<span class="geo-chip">${dirs[info.direccion] || info.direccion}</span>`);
+      }
+
+      if (chips.length > 0) {
+        chipsEl.innerHTML = chips.join('');
+        descEl.textContent = info.descripcion || '';
+        infoEl.style.display = 'block';
+      } else {
+        // Sin datos aún — mostrar placeholder
+        chipsEl.innerHTML = '<span class="geo-chip" style="opacity:.6">Datos en levantamiento</span>';
+        descEl.textContent = '';
+        infoEl.style.display = 'block';
+      }
+    } else {
+      infoEl.style.display = 'none';
+    }
+
+    document.getElementById('geo-banner').classList.add('visible');
+    clearTimeout(this._autoHide);
+    this._autoHide = setTimeout(() => this.hideBanner(), 14000);
+  },
+
+  hideBanner() {
+    document.getElementById('geo-banner').classList.remove('visible');
+    clearTimeout(this._autoHide);
+  },
+
+  startCooldown() {
+    this.cooldown = true;
+    setTimeout(() => { this.cooldown = false; }, this.cooldownMs);
+  },
+
+  // ── GPS WATCH ─────────────────────────────────────────────────
+  start() {
+    if (!navigator.geolocation) {
+      showToast('Geolocalización no disponible en este dispositivo');
+      return;
+    }
+    this.watchId = navigator.geolocation.watchPosition(
+      pos => {
+        this.lastPosition = pos;
+        this.check(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+      },
+      err => console.warn('[GEO]', err.message),
+      { enableHighAccuracy: true, maximumAge: 4000, timeout: 10000 }
+    );
+    console.log(`[GEO] Activo — ${this.activeZones.length} zonas (acceso + senderos)`);
+  },
+
+  stop() {
+    if (this.watchId !== null) {
+      navigator.geolocation.clearWatch(this.watchId);
+      this.watchId = null;
+    }
+    document.getElementById('geo-accuracy')?.classList.remove('visible');
+  }
+};
+
+// Iniciar geofencing cuando se activa GPS
+geolocate.on("trackuserlocationstart", () => {
+  if (window._zonesData) GEO.loadZones(window._zonesData);
+  GEO.start();
+  showToast("🌿 Geofencing activo");
+});
+
+geolocate.on("trackuserlocationend", () => {
+  GEO.stop();
+  GEO.hideBanner();
+});
+
+// Botón "Ver en mapa" en banner
+document.getElementById("geo-btn-go").addEventListener("click", () => {
+  const zone = document.getElementById("geo-banner")._zone;
+  if (!zone) return;
+  map.flyTo({ center: [zone.lng, zone.lat], zoom: 17, speed: 0.9 });
+  new maplibregl.Popup({ closeButton: true })
+    .setLngLat([zone.lng, zone.lat])
+    .setHTML(makePointPopup(zone.feature, "zona", "Zona detectada"))
+    .addTo(map);
+  GEO.hideBanner();
+  GEO.dismissedZone = zone.id;
+  setTimeout(() => { GEO.dismissedZone = null; }, 30000);
+});
+
+// Cerrar banner
+["geo-btn-dismiss","geo-close"].forEach(id => {
+  document.getElementById(id).addEventListener("click", () => {
+    const zone = document.getElementById("geo-banner")._zone;
+    GEO.dismissedZone = zone?.id || null;
+    GEO.hideBanner();
+    setTimeout(() => { GEO.dismissedZone = null; }, 30000);
+  });
+});
+
+// Welcome card GPS también activa geofencing
+document.getElementById("wc-gps").addEventListener("click", () => {
+  geolocate.trigger();
+  document.getElementById("welcome-card").style.display = "none";
+  showToast("GPS + Geofencing activados");
+});
+
+// ── WELCOME CARD ──────────────────────────────────────────
+document.getElementById("wc-gps").addEventListener("click", () => {
+  geolocate.trigger();
+  document.getElementById("welcome-card").style.display = "none";
+  showToast("GPS activado");
+});
+
+document.getElementById("wc-close").addEventListener("click", () => {
+  document.getElementById("welcome-card").style.display = "none";
+});
+
+// ── OPT-IN LANDING ───────────────────────────────────────────────
+// Se activa cuando el URL tiene ?optin=1 (QR del ripio)
+// También disponible como ?entrada=1 para QR secundarios
+
+const isOptinFlow = params.get('optin') === '1' || params.get('entrada') === '1';
+
+if (isOptinFlow) {
+  // Mostrar overlay encima de todo
+  document.getElementById('optin-overlay').classList.remove('hidden');
+  document.getElementById('welcome-card').style.display = 'none';
+
+  // Toggle GPS
+  let gpsEnabled = true; // activado por defecto
+  const toggle = document.getElementById('optin-gps-toggle');
+
+  toggle.addEventListener('click', () => {
+    gpsEnabled = !gpsEnabled;
+    toggle.classList.toggle('off', !gpsEnabled);
+  });
+
+  // Botón principal — Entrar al parque
+  document.getElementById('optin-enter').addEventListener('click', () => {
+    const activity = document.getElementById('optin-activity').value;
+
+    // Guardar actividad en sessionStorage para reportería futura
+    if (activity) sessionStorage.setItem('collico_activity', activity);
+    sessionStorage.setItem('collico_entry', 'qr_ripio');
+    sessionStorage.setItem('collico_entry_time', new Date().toISOString());
+
+    // Cerrar overlay
+    document.getElementById('optin-overlay').classList.add('hidden');
+
+    // Activar GPS si eligió hacerlo
+    if (gpsEnabled) {
+      setTimeout(() => {
+        geolocate.trigger();
+        GEO.start();
+        showToast('🌲 GPS activo — navega con seguridad');
+      }, 400);
+    } else {
+      showToast('Mapa cargado — puedes activar GPS cuando quieras');
+    }
+  });
+
+  // Skip — solo ver el mapa
+  document.getElementById('optin-skip').addEventListener('click', () => {
+    document.getElementById('optin-overlay').classList.add('hidden');
+    sessionStorage.setItem('collico_entry', 'qr_ripio_skip');
+    showToast('Mapa cargado');
+  });
+}
+
+</script>
+</body>
+</html>

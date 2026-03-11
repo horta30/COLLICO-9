@@ -1,0 +1,227 @@
+{
+  "_instrucciones": {
+    "como_activar": "Cambia 'geofence_active' a true para activar el geofencing de ese sendero.",
+    "como_llenar": "Completa los campos marcados con null con la información real levantada en terreno.",
+    "dificultad_valores": ["facil", "media", "alta", "experto"],
+    "especialidad_valores": ["XC", "DH", "enduro", "trekking", "familiar", "tecnico"],
+    "direccion_valores": ["ida_vuelta", "circuito", "solo_bajada", "solo_subida"]
+  },
+  "trails": [
+    {
+      "trail_id": "cascada",
+      "name": "Cascada",
+      "color": "#e53e3e",
+      "geofence_active": false,
+      "geofence_lat": -39.818894,
+      "geofence_lng": -73.202631,
+      "geofence_radius_m": 30,
+      "geofence_note": "Inicio compartido en portón — activar cuando se identifique cruce específico",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "mirador_del_puma",
+      "name": "Mirador del Puma",
+      "color": "#38a169",
+      "geofence_active": false,
+      "geofence_lat": -39.828391,
+      "geofence_lng": -73.182495,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce Collico 2 - Mirador del Puma",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "vietnam",
+      "name": "Vietnam",
+      "color": "#dd6b20",
+      "geofence_active": false,
+      "geofence_lat": -39.818921,
+      "geofence_lng": -73.203440,
+      "geofence_radius_m": 25,
+      "geofence_note": "Cruce Sendero Vietnam — punto de desvío desde camino principal",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "mirador_kunstmann_collico",
+      "name": "Mirador Kunstmann Collico",
+      "color": "#00b5d8",
+      "geofence_active": false,
+      "geofence_lat": -39.820131,
+      "geofence_lng": -73.196559,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce Collico 2 - Mirador Kunstmann",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "bulicali",
+      "name": "Bulicali",
+      "color": "#805ad5",
+      "geofence_active": false,
+      "geofence_lat": -39.826743,
+      "geofence_lng": -73.182987,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce Collico 2 - Bulicali",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "el_muro",
+      "name": "El Muro",
+      "color": "#d69e2e",
+      "geofence_active": false,
+      "geofence_lat": -39.818556,
+      "geofence_lng": -73.197750,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce Collico 2 - El Muro",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "los_helechos",
+      "name": "Los Helechos",
+      "color": "#e53e3e",
+      "geofence_active": false,
+      "geofence_lat": -39.823503,
+      "geofence_lng": -73.189764,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce Collico 2 - Los Helechos",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "descripcion": null,
+        "direccion": null
+      }
+    },
+    {
+      "trail_id": "suaventon_cortito",
+      "name": "Suaventon Cortito",
+      "color": "#38a169",
+      "geofence_active": false,
+      "geofence_lat": -39.818344,
+      "geofence_lng": -73.198331,
+      "geofence_radius_m": 25,
+      "geofence_note": "Cruce Collico 2 - Suaveton Cortito",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "collico_2",
+      "name": "Collico 2",
+      "color": "#dd6b20",
+      "geofence_active": false,
+      "geofence_lat": -39.818894,
+      "geofence_lng": -73.202631,
+      "geofence_radius_m": 30,
+      "geofence_note": "Inicio desde portón principal — es el camino troncal del parque",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "collico_1",
+      "name": "Collico 1",
+      "color": "#00b5d8",
+      "geofence_active": false,
+      "geofence_lat": -39.816784,
+      "geofence_lng": -73.184561,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce El Muro - Collico 1",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "sanguijuela",
+      "name": "Sanguijuela",
+      "color": "#805ad5",
+      "geofence_active": false,
+      "geofence_lat": -39.830678,
+      "geofence_lng": -73.167011,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce Collico 2 - Sanguijuela (der) - Collico 1 (izq)",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    },
+    {
+      "trail_id": "sanguijuela_2",
+      "name": "Sanguijuela 2",
+      "color": "#d69e2e",
+      "geofence_active": false,
+      "geofence_lat": -39.837271,
+      "geofence_lng": -73.157219,
+      "geofence_radius_m": 30,
+      "geofence_note": "Cruce Mirador del Puma - Sanguijuela 2",
+      "info": {
+        "dificultad": null,
+        "distancia_km": null,
+        "tiempo_min": null,
+        "especialidad": null,
+        "direccion": null,
+        "descripcion": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.2031045,
+          -39.818396500000006
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "parking_01",
+        "zone_type": "parking",
+        "name": "Estacionamiento",
+        "radius_m": 40,
+        "source": "kmz_centroid_2points",
+        "geofence_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.202654,
+          -39.818925
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "access_totem_01",
+        "zone_type": "access_totem",
+        "name": "Portón / Tótem de entrada",
+        "radius_m": 25,
+        "source": "kmz_point",
+        "source_point_name": "Señaletica de prohibiciones (portón abajo)",
+        "geofence_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.202372,
+          -39.817402
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "gravel_road_01",
+        "zone_type": "gravel_road",
+        "name": "Portón arriba",
+        "radius_m": 30,
+        "source": "kmz_point",
+        "source_point_name": "Señaletica de prohibiciones (portón arriba)",
+        "geofence_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20344,
+          -39.818921
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "gravel_road_02",
+        "zone_type": "gravel_road",
+        "name": "Acceso ripio — inicio senderos",
+        "radius_m": 35,
+        "source": "kmz_point",
+        "source_point_name": "Cruce Sendero Vietnam",
+        "geofence_active": true,
+        "geofence_priority": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19775,
+          -39.818556
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "junction_collico2_el_muro",
+        "zone_type": "junction",
+        "name": "Cruce Collico 2 — El Muro",
+        "radius_m": 20,
+        "source": "kmz_point",
+        "geofence_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.189879,
+          -39.818529
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "junction_el_muro_helechos",
+        "zone_type": "junction",
+        "name": "Cruce El Muro — Los Helechos",
+        "radius_m": 20,
+        "source": "kmz_point",
+        "geofence_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.188459,
+          -39.81769
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "junction_el_muro_bulicali",
+        "zone_type": "junction",
+        "name": "Cruce El Muro — Bulicali",
+        "radius_m": 20,
+        "source": "kmz_point",
+        "geofence_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.199612,
+          -39.823423
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "viewpoint_kunstmann",
+        "zone_type": "viewpoint",
+        "name": "Mirador Kunstmann Collico",
+        "radius_m": 25,
+        "source": "kmz_point",
+        "geofence_active": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.178016,
+          -39.82089
+        ]
+      },
+      "properties": {
+        "park_id": "collico-valdivia",
+        "zone_id": "attraction_cascada",
+        "zone_type": "attraction",
+        "name": "Cascada",
+        "radius_m": 30,
+        "source": "kmz_point",
+        "geofence_active": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19667686764522,
+          -39.82436938681743
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_001",
+        "name": "Salida Vidaurrre 2",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20292634,
+          -39.81884042999999
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_002",
+        "name": "Plano predio con rutas",
+        "poi_type": "signage",
+        "icon": "ℹ️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.2026535368116,
+          -39.81892494845651
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_003",
+        "name": "Señaletica de prohibiciones (portón abajo)",
+        "poi_type": "signage",
+        "icon": "ℹ️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20237173053897,
+          -39.81740211279033
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_004",
+        "name": "Señaletica de prohibiciones (portón arriba)",
+        "poi_type": "signage",
+        "icon": "ℹ️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20237173053897,
+          -39.81740211279033
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_005",
+        "name": "Señaletica de flora y fauna",
+        "poi_type": "signage",
+        "icon": "ℹ️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20292106796767,
+          -39.8188683975644
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_006",
+        "name": "Señaletica de flora y fauna",
+        "poi_type": "signage",
+        "icon": "ℹ️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20305913253745,
+          -39.81822630709368
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_007",
+        "name": "Estacionamiento",
+        "poi_type": "parking",
+        "icon": "🅿️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20314953208545,
+          -39.81856714175577
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_008",
+        "name": "Estacionamiento",
+        "poi_type": "parking",
+        "icon": "🅿️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.17801560856863,
+          -39.82088964983136
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_009",
+        "name": "Cascada",
+        "poi_type": "attraction",
+        "icon": "💧",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19405667,
+          -39.82292697
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_010",
+        "name": "Puente",
+        "poi_type": "infrastructure",
+        "icon": "🌉",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.18249506002735,
+          -39.82839089851224
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_011",
+        "name": "Cruce Collico 2-mirador del puma",
+        "poi_type": "viewpoint",
+        "icon": "👁️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.20343967744822,
+          -39.81892132890545
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_012",
+        "name": "Cruce Sendero Vietnam",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19961209610807,
+          -39.82342317057427
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_013",
+        "name": "Mirador Kunstmann Collico",
+        "poi_type": "viewpoint",
+        "icon": "👁️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19655910941893,
+          -39.82013051477733
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_014",
+        "name": "Collico 2-Mirador Kunstmann Collico",
+        "poi_type": "viewpoint",
+        "icon": "👁️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.18845921049089,
+          -39.81768983158469
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_015",
+        "name": "Cruce El Muro-Budicali",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.18298655472846,
+          -39.82674250760321
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_016",
+        "name": "Collico 2-Budicali",
+        "poi_type": "poi",
+        "icon": "📍",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.18476004,
+          -39.81789647
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_017",
+        "name": "Fin Muro (Dinosaurio)",
+        "poi_type": "landmark",
+        "icon": "🦖",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19775000000001,
+          -39.81855555555561
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_018",
+        "name": "Collico 2-El Muro",
+        "poi_type": "poi",
+        "icon": "📍",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.18987869999998,
+          -39.81852941
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_019",
+        "name": "Cruce El Muro-Los Helechos",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.1845610864595,
+          -39.81678407747417
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_020",
+        "name": "Cruce El Muro-Collico 1",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19064826,
+          -39.82304165
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_021",
+        "name": "Flecha hacia abajo",
+        "poi_type": "signage",
+        "icon": "ℹ️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19030307999996,
+          -39.82292196000001
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_022",
+        "name": "Señaletica con flecha continuación sendero Los Helechos",
+        "poi_type": "signage",
+        "icon": "ℹ️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.19833093760752,
+          -39.81834377648141
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_023",
+        "name": "Collico 2-Suaveton Cortito",
+        "poi_type": "poi",
+        "icon": "📍",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.14624785606705,
+          -39.82978203734896
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_024",
+        "name": "Cruce Collico 2-Collico 1",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.18976383544444,
+          -39.82350317204001
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_025",
+        "name": "Cruce Collico 2-Los Helechos",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.16701129310648,
+          -39.83067805762347
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_026",
+        "name": "Cruce Collico 2-Sanguijuela (der)-Collico 1 (izq)",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.15655881889634,
+          -39.83196356197311
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_027",
+        "name": "Cruce sanguijuela-Collico 1",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.15721943653193,
+          -39.83727070745913
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_028",
+        "name": "Cruce Mirador del puma-Sanguijuela 2",
+        "poi_type": "viewpoint",
+        "icon": "👁️",
+        "source": "kmz_original"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.1894241901317,
+          -39.83102584789745
+        ]
+      },
+      "properties": {
+        "poi_id": "poi_029",
+        "name": "CRUCE SALIDA VIDAURRE",
+        "poi_type": "junction",
+        "icon": "⑂",
+        "source": "kmz_original"
+      }
+    }
+  ]
+}
